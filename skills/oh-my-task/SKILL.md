@@ -28,6 +28,13 @@ The commands in this skill are implementation instructions for the agent, not us
 - Do not mention the internal package or executable unless diagnosing an installation failure.
 - Do not guess the package installation root.
 
+## GitHub Copilot CLI
+
+- Identify this agent as `github-copilot-cli` in task session metadata.
+- The default personal installation at `~/.agents/skills/oh-my-task` is natively discovered by Copilot CLI.
+- Users can explicitly invoke the skill by including `Use /oh-my-task` in their prompt.
+- Do not invent a Copilot session ID; omit `--session` unless the CLI exposes a stable one.
+
 ## Discover or Resume Across Agents
 
 Use the bundled task-context tool first. It resolves saved workspace links, infers projects from prior session references, and returns structured JSON:
@@ -94,7 +101,7 @@ When the harness exposes a session ID:
 ```bash
 node <skill-directory>/cli.mjs associate <task-id> \
   --base-revision <revision> \
-  --agent "<pi|claude-code|codex-cli|kimi-cli|opencode|other>" \
+  --agent "<pi|claude-code|codex-cli|github-copilot-cli|kimi-cli|opencode|other>" \
   --session "<session-id>" \
   --cwd "$PWD"
 ```

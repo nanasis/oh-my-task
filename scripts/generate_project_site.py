@@ -197,7 +197,7 @@ Revision 8 · 3 files · 1 decision
     </section>
 
     <section id="why" class="reveal">
-      <div class="section-head"><div class="eyebrow">One durable source of truth</div><h2>Task continuity without transcript lock-in.</h2><p>Sessions remain useful references, but task documents hold the context required to continue across Pi, Claude Code, Codex CLI, Kimi CLI, OpenCode, and compatible agents.</p></div>
+      <div class="section-head"><div class="eyebrow">One durable source of truth</div><h2>Task continuity without transcript lock-in.</h2><p>Sessions remain useful references, but task documents hold the context required to continue across Pi, Claude Code, Codex CLI, GitHub Copilot CLI, Kimi CLI, OpenCode, and compatible agents.</p></div>
       <div class="grid">
         <article class="card"><div class="icon">◇</div><h3>Agent-independent</h3><p>Resume from compact task context even when the previous session belongs to another agent.</p></article>
         <article class="card"><div class="icon">✓</div><h3>Evidence-based checkpoints</h3><p>Track plan status, files, decisions, blockers, validation, and the exact next action.</p></article>
@@ -211,11 +211,11 @@ Revision 8 · 3 files · 1 decision
     <section id="use" class="reveal">
       <div class="section-head"><div class="eyebrow">Install and use</div><h2>A skill-first workflow.</h2><p>The extension works quietly in the background. Every explicit task operation uses the same skill interface across agents.</p></div>
       <div class="steps">
-        <article class="step"><div><h3>Install for your coding agent</h3><p>Pi installs the full package. Other coding agents can install the shared skill and bundled runtime with one <code>npx</code> command.</p><div class="code-block"># Pi
+        <article class="step"><div><h3>Install for your coding agent</h3><p>Pi installs the full package. GitHub Copilot CLI and other coding agents can install the shared skill and bundled runtime with one <code>npx</code> command.</p><div class="code-block"># Pi
 pi install git:github.com/nanasis/oh-my-task
 
-# Shared Agent Skills location
-npx --yes github:{{REPOSITORY_SLUG}}<button class="copy">Copy</button></div><p style="margin-top:10px;color:var(--muted)">If your agent documents another skill directory, append <code>--path /path/to/skills/oh-my-task</code>.</p></div></article>
+# GitHub Copilot CLI and shared Agent Skills location
+npx --yes github:{{REPOSITORY_SLUG}}<button class="copy">Copy</button></div><p style="margin-top:10px;color:var(--muted)">Copilot CLI discovers the default <code>~/.agents/skills/oh-my-task</code> installation. Start a new session or run <code>/skills reload</code>, then prompt <code>Use /oh-my-task ...</code>. If your agent documents another skill directory, append <code>--path /path/to/skills/oh-my-task</code>.</p></div></article>
         <article class="step"><div><h3>Create or import a task</h3><p>Use natural instructions. Pi’s startup menu can prefill the same skill command and supports <code>@</code> plan-file completion.</p><div class="code-block">/skill:oh-my-task create a new task
 /skill:oh-my-task import a task plan from @docs/PLAN.md<button class="copy">Copy</button></div></div></article>
         <article class="step"><div><h3>Resume and checkpoint</h3><p>The skill resolves the current workspace and task, then handles internal revisions and persistence for you.</p><div class="code-block">/skill:oh-my-task resume my current task

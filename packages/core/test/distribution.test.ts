@@ -12,7 +12,9 @@ test("shared skill has valid Agent Skills frontmatter and portable CLI guidance"
   assert.match(source, /node <skill-directory>\/cli\.mjs checkpoint/);
   assert.match(source, /<skill-directory>\/cli\.mjs/);
   assert.match(source, /STALE_REVISION/);
-  assert.match(source, /claude-code\|codex-cli\|kimi-cli\|opencode/);
+  assert.match(source, /claude-code\|codex-cli\|github-copilot-cli\|kimi-cli\|opencode/);
+  assert.match(source, /~\/\.agents\/skills\/oh-my-task/);
+  assert.match(source, /Use \/oh-my-task/);
   assert.match(source, /separately ask whether to review and update implementation progress/);
   assert.match(source, /Generate a Completion and Design Document/);
   assert.match(source, /docs\/oh-my-task\/<task-id>-completion\.md/);
